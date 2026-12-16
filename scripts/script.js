@@ -17,7 +17,7 @@ const buildStack = async ({ stackId, categories, formulas, upsellId, couponCode 
   let urlParams = new URLSearchParams(window.location.search);
   if (urlParams.size == 0) urlParams = new URLSearchParams(window.location.hash.split("?")[1]);
   toggleLoading();
-  const data = await handleLocalStorageProducts({ categories, timestamp: 5 * 60 * 1000 });
+  const data = await handleLocalStorageProducts({ categories, timestamp: 5 * 60 * 1000, stackId });
   toggleLoading();
   handleDom({ data, formulas });
   handleSwipers();
