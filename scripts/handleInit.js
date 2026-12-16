@@ -7,8 +7,10 @@ const handleInit = () => {
   const currentStackProducts = JSON.parse(localStorage.getItem("stack_productsv2"));
   const currentExcessProducts = JSON.parse(localStorage.getItem("stack_excess_productsv2"));
   const choosenFormula = localStorage.getItem("stack_choosen_formulav2")
-  if(choosenFormula){
-    document.querySelector(`[formula-id='${choosenFormula}']`).classList.add("stack--active")
+  const choosenFormulaEl = choosenFormula && document.querySelector(`[formula-id='${choosenFormula}']`);
+  if (choosenFormula && !choosenFormulaEl) localStorage.removeItem("stack_choosen_formulav2");
+  if (choosenFormulaEl) {
+    choosenFormulaEl.classList.add("stack--active");
     handleStep();
   }
   if (currentStackProducts){

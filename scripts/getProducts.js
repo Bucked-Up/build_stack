@@ -6,17 +6,19 @@ const getProducts = async ({ products, country }) => {
     //if (country && country !== "us") url = url + `&country=${country}`;
     try {
       const response = await fetch(url);
-      if (response.status === 404) throw new Error(`Product ${id} Not Found.`);
-      if (response.status == 500 || response.status == 400) throw new Error("Sorry, there was a problem.");
+      if (!response.ok) throw new Error(`Product ${id}: HTTP ${response.status}.`);
       const data = await response.json();
+      if (!data || !data.product) throw new Error(`Product ${id}: no product in response.`);
       data.product.upcharge = upcharge || 0;
-      return data;
+      return data.product;
     } catch (error) {
-      return Promise.reject(error);
+      // Skip a product that fails, so one bad product does not break the whole page.
+      console.warn(`Build Stack: product ${id} skipped.`, error);
+      return null;
     }
   };
-  const data = await Promise.all(products.map(product=>fetchApi(product.id,product.upcharge)));
-  return data.map((data) => data.product);
+  const data = await Promise.all(products.map((product) => fetchApi(product.id, product.upcharge)));
+  return data.filter(Boolean);
 };
 
 export default getProducts
